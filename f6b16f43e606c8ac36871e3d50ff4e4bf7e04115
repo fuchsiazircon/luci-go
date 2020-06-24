@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "797790bb_547309ea",
+        "filename": "AUTHORS",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19891
+      },
+      "writtenOn": "2020-06-24T22:29:09Z",
+      "side": 1,
+      "message": "The Fuchsia authors didn\u0027t write this code, so I think you should replace rather than add to this file",
+      "revId": "f6b16f43e606c8ac36871e3d50ff4e4bf7e04115",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
