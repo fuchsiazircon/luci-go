@@ -1,8 +1,14 @@
-# This is the list of Fuchsia Authors.
+# This is the official list of LUCI authors for copyright purposes.
+# This file is distinct from the CONTRIBUTORS files.
+# See the latter for an explanation.
 
 # Names should be added to this file as one of
-#     Organization's name
+#     Organization's name <fnmatch pattern>
 #     Individual's name <submission email address>
 #     Individual's name <submission email address> <email2> <emailN>
+# See CONTRIBUTORS for the meaning of multiple email addresses.
 
-Google Inc.
+# Please keep the list sorted.
+
+Cloudera <*@cloudera.com>
+Google Inc. <*@google.com>
