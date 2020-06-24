@@ -1,5 +1,3 @@
-Fuchsia Open Source Template Repository
-=======================================
+This is a partial mirror of luci-go repository at https://chromium.googlesource.com/infra/luci/luci-go
 
-This repository is a template that we will use when creating new open source
-repositories for Fuchsia.
+To update the proto files, manually copy the proto files from tip-of-tree.
