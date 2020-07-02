@@ -21,6 +21,8 @@ proto_library("resultdb_proto") {
   generate_python = false
   generate_cc = false
   generate_go = true
+
+  proto_out_dir = "third_party/luci-go/resultdb/proto/v1/go.chromium.org/luci/resultdb/proto/v1/"
 }
 
 go_library("resultdb_proto_go") {

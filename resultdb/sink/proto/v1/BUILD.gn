@@ -23,6 +23,8 @@ proto_library("resultsink_proto") {
   generate_python = false
   generate_cc = false
   generate_go = true
+
+  proto_out_dir = "third_party/luci-go/resultdb/sink/proto/v1/go.chromium.org/luci/resultdb/sink/proto/v1/"
 }
 
 go_library("resultsink_proto_go") {
