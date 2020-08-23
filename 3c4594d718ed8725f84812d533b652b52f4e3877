@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7703b00e_bfeede98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2020-08-23T12:27:01Z",
+      "side": 1,
+      "message": "FTR, I realize this won\u0027t be sufficient, since the generated Go files are not included. Let\u0027s discuss this on Monday.",
+      "revId": "3c4594d718ed8725f84812d533b652b52f4e3877",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
