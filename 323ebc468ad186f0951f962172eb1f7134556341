@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d6b9a35_2e878993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2020-08-23T12:23:36Z",
+      "side": 1,
+      "message": "Until the protos are updated, this will unblock go test for tools/testing/resultdb.",
+      "revId": "323ebc468ad186f0951f962172eb1f7134556341",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
