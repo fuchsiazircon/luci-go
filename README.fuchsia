@@ -1,0 +1,12 @@
+Name: go.chromium.org/luci
+License: Apache 2.0
+License File: LICENSE
+Upstream: https://chromium.googlesource.com/infra/luci/luci-go
+Description: LUCI Go code
+Revision: 07ca83e280d603b99c94bb96dc7a4b6a7a6700eb
+
+Note:
+- This is a partial mirror of luci-go repository.
+- Only ./resultdb/ was kept.
+- All OWNERS files were removed.
+- The following files where added: BUILD.gn, go.mod
