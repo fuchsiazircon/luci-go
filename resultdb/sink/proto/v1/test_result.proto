@@ -20,110 +20,46 @@ package luci.resultsink.v1;
 import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 import "common.proto";
+import "test_result.proto";
 
 option go_package = "go.chromium.org/luci/resultdb/sink/proto/v1;sinkpb";
 
-// A result of a functional test case.
-// Often a single test case is executed multiple times and has multiple results,
-// a single test suite has multiple test cases,
-// and the same test suite can be executed in different variants
-// (OS, GPU, compile flags, etc).
-//
-// This message does not specify the test id.
-// It should be available in the message that embeds this message.
+// A local equivalent of luci.resultdb.TestResult message
+// in ../../v1/test_result.proto.
+// See its comments for details.
 message TestResult {
-  // Test id, a unique identifier of the test in a LUCI project.
-  // Regex: ^[[::print::]]{1,256}$
-  //
-  // If two tests have a common test id prefix that ends with a
-  // non-alphanumeric character, they considered a part of a group. Examples:
-  // - "a/b/c"
-  // - "a/b/d"
-  // - "a/b/e:x"
-  // - "a/b/e:y"
-  // - "a/f"
-  // This defines the following groups:
-  // - All items belong to one group because of the common prefix "a/"
-  // - Within that group, the first 4 form a sub-group because of the common
-  //   prefix "a/b/"
-  // - Within that group, "a/b/e:x" and "a/b/e:y" form a sub-group because of
-  //   the common prefix "a/b/e:".
-  // This can be used in UI.
-  // LUCI does not interpret test ids in any other way.
+  // Equivalent of luci.resultdb.v1.TestResult.TestId.
   string test_id = 1;
 
-  // Identifies a test result in a given invocation and test id.
-  // Regex: ^[[:ascii:]]{1,32}$
+  // Equivalent of luci.resultdb.v1.TestResult.result_id.
+  //
+  // If omitted, a random, unique ID is generated..
   string result_id = 2;
 
-  // Whether the result of test case execution is expected.
-  // In a typical Chromium CL, 99%+ of test results are expected.
-  // Users are typically interested only in the unexpected results.
-  //
-  // An unexpected result != test case failure. There are test cases that are
-  // expected to fail/skip/crash. The test harness compares the actual status
-  // with the expected one(s) and this field is the result of the comparison.
+  // Equivalent of luci.resultdb.v1.TestResult.expected.
   bool expected = 3;
 
-  // Machine-readable status of the test case.
-  // MUST NOT be STATUS_UNSPECIFIED.
-  TestStatus status = 4;
+  // Equivalent of luci.resultdb.v1.TestResult.status.
+  luci.resultdb.v1.TestStatus status = 4;
 
-  // Human-readable explanation of the result, in HTML.
-  // MUST be sanitized before rendering in the browser.
-  //
-  // The size of the summary must be equal to or smaller than 4096 bytes in
-  // UTF-8.
+  // Equivalent of luci.resultdb.v1.TestResult.summary_html.
   string summary_html = 5;
 
-  // The point in time when the test case started to execute.
+  // Equivalent of luci.resultdb.v1.TestResult.start_time.
   google.protobuf.Timestamp start_time = 6;
 
-  // Duration of the test case execution.
-  // MUST be equal to or greater than 0.
+  // Equivalent of luci.resultdb.v1.TestResult.duration.
   google.protobuf.Duration duration = 7;
 
-  // Metadata for this test result.
-  // It might describe this particular execution or the test case.
+  // Equivalent of luci.resultdb.v1.TestResult.tags.
   repeated luci.resultdb.v1.StringPair tags = 8;
 
   // Artifacts to upload and associate with this test result.
   // The map key is an artifact id.
   map<string, Artifact> artifacts = 9;
-}
 
-// Machine-readable status of a test result.
-enum TestStatus {
-  // Status was not specified.
-  // Not to be used in actual test results; serves as a default value for an
-  // unset field.
-  STATUS_UNSPECIFIED = 0;
-
-  // The test case has passed.
-  PASS = 1;
-
-  // The test case has failed.
-  // Suggests that the code under test is incorrect, but it is also possible
-  // that the test is incorrect or it is a flake.
-  FAIL = 2;
-
-  // The test case has crashed during execution.
-  // The outcome is inconclusive: the code under test might or might not be
-  // correct, but the test+code is incorrect.
-  CRASH = 3;
-
-  // The test case has started, but was aborted before finishing.
-  // A common reason: timeout.
-  ABORT = 4;
-
-  // The test case did not execute.
-  // Examples:
-  // - The execution of the collection of test cases, such as a test
-  //   binary, was aborted prematurely and execution of some test cases was
-  //   skipped.
-  // - The test harness configuration specified that the test case MUST be
-  //   skipped.
-  SKIP = 5;
+  // Equivalent of luci.resultdb.v1.TestResult.test_location.
+  luci.resultdb.v1.TestLocation test_location = 10;
 }
 
 // A local equivalent of luci.resultdb.Artifact message
