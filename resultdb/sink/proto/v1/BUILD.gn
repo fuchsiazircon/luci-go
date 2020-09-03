@@ -15,10 +15,9 @@ proto_library("resultsink_proto") {
   foreach(name, _protos) {
     sources += [ "${name}.proto" ]
   }
-
+  proto_in_dir = "//third_party/luci-go"
   import_dirs = [
     "//third_party/protobuf/src",
-    "//third_party/luci-go/resultdb/proto/v1"
   ]
   generate_python = false
   generate_cc = false

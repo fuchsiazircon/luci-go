@@ -7,6 +7,7 @@ import("//third_party/protobuf/proto_library.gni")
 
 _protos = [
   "common",
+  "test_result",
 ]
 
 proto_library("resultdb_proto") {
@@ -14,7 +15,7 @@ proto_library("resultdb_proto") {
   foreach(name, _protos) {
     sources += [ "${name}.proto" ]
   }
-
+  proto_in_dir = "//third_party/luci-go"
   import_dirs = [
     "//third_party/protobuf/src",
   ]
