@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "938015be_83fba3ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2020-09-03T18:26:10Z",
+      "side": 1,
+      "message": "Do you plan to close the tree to do the breaking roll?",
+      "revId": "61e988d13bedeb8401d8c7151fbadfc3bd64ae2f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
