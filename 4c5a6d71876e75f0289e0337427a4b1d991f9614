@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26970f1b_eec93573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2020-09-10T15:14:01Z",
+      "side": 1,
+      "message": "please update README.fuchsia to document the modifications",
+      "revId": "4c5a6d71876e75f0289e0337427a4b1d991f9614",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "026d0bfc_73646d27",
+        "filename": "resultdb/sink/proto/v1/test_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2020-09-10T15:14:01Z",
+      "side": 1,
+      "message": "That\u0027s a modification from upstream, right?",
+      "revId": "4c5a6d71876e75f0289e0337427a4b1d991f9614",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
