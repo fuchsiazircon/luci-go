@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68f7d311_84344765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44598
+      },
+      "writtenOn": "2020-09-10T17:18:06Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "26970f1b_eec93573",
+      "revId": "4c5a6d71876e75f0289e0337427a4b1d991f9614",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "026d0bfc_73646d27",
         "filename": "resultdb/sink/proto/v1/test_result.proto",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "4c5a6d71876e75f0289e0337427a4b1d991f9614",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603b73a7_fa6e6a43",
+        "filename": "resultdb/sink/proto/v1/test_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 44598
+      },
+      "writtenOn": "2020-09-10T17:18:06Z",
+      "side": 1,
+      "message": "The import from upstream is \"import \"go.chromium.org/luci/resultdb/proto/v1/common.proto\"\" https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/sink/proto/v1/test_result.proto;l\u003d21. Since that path doesn\u0027t work for fuchsia, we need to use relative path from \"//third_party/luci-go/...\"",
+      "parentUuid": "026d0bfc_73646d27",
+      "revId": "4c5a6d71876e75f0289e0337427a4b1d991f9614",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
