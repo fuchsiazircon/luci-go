@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "278182d6_124768e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2020-09-11T21:48:43Z",
+      "side": 1,
+      "message": "BTW the correct form is\n\n  Bug: chromium:1124498\n\notherwise bugdroid won\u0027t tag the issue. I just realized.",
+      "revId": "c74fba3681028b1e31b17b4fa0bcb04b9dcd06b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
