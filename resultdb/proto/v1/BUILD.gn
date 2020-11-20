@@ -8,6 +8,7 @@ import("//third_party/protobuf/proto_library.gni")
 _protos = [
   "common",
   "test_result",
+  "test_metadata",
 ]
 
 proto_library("resultdb_proto") {
