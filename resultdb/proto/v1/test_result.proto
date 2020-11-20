@@ -20,6 +20,7 @@ import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 
 import "resultdb/proto/v1/common.proto";
+import "resultdb/proto/v1/test_metadata.proto";
 
 option go_package = "go.chromium.org/luci/resultdb/proto/v1;resultpb";
 
@@ -102,26 +103,15 @@ message TestResult {
   repeated StringPair tags = 10;
 
   // Where the test is defined, e.g. the file name.
+  // Deprecated. In favor of test_metadata.
   TestLocation test_location = 11;
 
   // Hash of the variant.
   // hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items())))).
   string variant_hash = 12;
-}
 
-// Location of the test definition.
-message TestLocation {
-  reserved 1; // We might want to add repo URL later.
-
-  // Name of the file where the test is defined.
-  // For files in a repository, must start with "//"
-  // Example: "//components/payments/core/payment_request_data_util_unittest.cc"
-  // Max length: 512.
-  // SHOULD not use backslashes.
-  string file_name = 2;
-
-  // One-based line number where the test is defined.
-  int32 line = 3;
+  // Information about the test at the time of its execution.
+  TestMetadata test_metadata = 13;
 }
 
 // Machine-readable status of a test result.
