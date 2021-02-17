@@ -7,7 +7,7 @@ import("//third_party/protobuf/proto_library.gni")
 
 _protos = [
   "sink",
-  "test_result"
+  "test_result",
 ]
 
 proto_library("resultsink_proto") {
@@ -16,9 +16,7 @@ proto_library("resultsink_proto") {
     sources += [ "${name}.proto" ]
   }
   proto_in_dir = "//third_party/luci-go"
-  import_dirs = [
-    "//third_party/protobuf/src",
-  ]
+  import_protobuf_full = true
   generate_python = false
   generate_cc = false
   generate_go = true
@@ -35,6 +33,6 @@ go_library("resultsink_proto_go") {
   }
   deps = [
     "//third_party/golibs:github.com/golang/protobuf",
-    "//third_party/luci-go/resultdb/proto/v1:resultdb_proto_go"
+    "//third_party/luci-go/resultdb/proto/v1:resultdb_proto_go",
   ]
 }
