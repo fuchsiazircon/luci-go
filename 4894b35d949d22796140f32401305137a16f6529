@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cff7255_b120d22e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2021-02-18T15:01:06Z",
+      "side": 1,
+      "message": "For reference because I had to search a bit to find it;\nhttps://fuchsia.googlesource.com/third_party/protobuf/+/4b7d80c23dea36a57d4a5227b695a62dd732dfa9/proto_library.gni#72\n",
+      "revId": "4894b35d949d22796140f32401305137a16f6529",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
