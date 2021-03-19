@@ -17,9 +17,7 @@ proto_library("resultdb_proto") {
     sources += [ "${name}.proto" ]
   }
   proto_in_dir = "//third_party/luci-go"
-  import_dirs = [
-    "//third_party/protobuf/src",
-  ]
+  import_dirs = [ "//third_party/protobuf/src" ]
   generate_python = false
   generate_cc = false
   generate_go = true
@@ -27,12 +25,16 @@ proto_library("resultdb_proto") {
 
 go_library("resultdb_proto_go") {
   name = "go.chromium.org/luci/resultdb/proto/v1"
-  source_dir = "$root_gen_dir/go-proto-gen/src/third_party/luci-go/resultdb/proto/v1"
+  source_dir =
+      "$root_gen_dir/go-proto-gen/src/third_party/luci-go/resultdb/proto/v1"
   non_go_deps = [ ":resultdb_proto" ]
   sources = []
 
   foreach(name, _protos) {
     sources += [ "${name}.pb.go" ]
   }
-  deps = [ "//third_party/golibs:github.com/golang/protobuf" ]
+  deps = [
+    "//third_party/golibs:github.com/golang/protobuf",
+    "//third_party/golibs:google.golang.org/protobuf",
+  ]
 }
