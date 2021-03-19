@@ -33,6 +33,7 @@ go_library("resultsink_proto_go") {
   }
   deps = [
     "//third_party/golibs:github.com/golang/protobuf",
+    "//third_party/golibs:google.golang.org/protobuf",
     "//third_party/luci-go/resultdb/proto/v1:resultdb_proto_go",
   ]
 }
