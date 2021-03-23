@@ -24,7 +24,8 @@ proto_library("resultsink_proto") {
 
 go_library("resultsink_proto_go") {
   name = "go.chromium.org/luci/resultdb/sink/proto/v1"
-  source_dir = "$root_gen_dir/go-proto-gen/src/third_party/luci-go/resultdb/sink/proto/v1"
+  here = rebase_path(".", "//")
+  source_dir = "$root_gen_dir/go-proto-gen/src/$here"
   non_go_deps = [ ":resultsink_proto" ]
   sources = []
 
