@@ -16,6 +16,24 @@
       "message": "Please include the commit hash from which it was taken.",
       "revId": "76c405a2fad20bc48957fc121828e56a91a9119a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c753579a_088a8f98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 44598
+      },
+      "writtenOn": "2021-12-16T05:41:42Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ve added a comment to the latest chromium commit for the luci-go resultdb proto.",
+      "parentUuid": "ddabc6a3_f6028a6c",
+      "revId": "76c405a2fad20bc48957fc121828e56a91a9119a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
