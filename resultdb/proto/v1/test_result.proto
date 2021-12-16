@@ -21,6 +21,7 @@ import "google/protobuf/timestamp.proto";
 
 import "resultdb/proto/v1/common.proto";
 import "resultdb/proto/v1/test_metadata.proto";
+import "resultdb/proto/v1/failure_reason.proto";
 
 option go_package = "go.chromium.org/luci/resultdb/proto/v1;resultpb";
 
@@ -33,6 +34,8 @@ option go_package = "go.chromium.org/luci/resultdb/proto/v1;resultpb";
 // This message does not specify the test id.
 // It should be available in the message that embeds this message.
 message TestResult {
+  reserved 11;  // test_location
+
   // Can be used to refer to this test result, e.g. in ResultDB.GetTestResult
   // RPC.
   // Format:
@@ -44,7 +47,7 @@ message TestResult {
   string name = 1;
 
   // Test id, a unique identifier of the test in a LUCI project.
-  // Regex: ^[[::print::]]{1,256}$
+  // Regex: ^[[::print::]]{1,512}$
   //
   // If two tests have a common test id prefix that ends with a
   // non-alphanumeric character, they considered a part of a group. Examples:
@@ -89,6 +92,14 @@ message TestResult {
   //
   // The size of the summary must be equal to or smaller than 4096 bytes in
   // UTF-8.
+  //
+  // Supports artifact embedding using custom tags:
+  // * <text-artifact> renders contents of an artifact as text.
+  //   Usage:
+  //   * To embed result level artifact: <text-artifact
+  //   artifact-id="<artifact_id>">
+  //   * To embed invocation level artifact: <text-artifact
+  //   artifact-id="<artifact_id>" inv-level>
   string summary_html = 7;
 
   // The point in time when the test case started to execute.
@@ -100,18 +111,20 @@ message TestResult {
 
   // Metadata for this test result.
   // It might describe this particular execution or the test case.
+  // A key can be repeated.
   repeated StringPair tags = 10;
-
-  // Where the test is defined, e.g. the file name.
-  // Deprecated. In favor of test_metadata.
-  TestLocation test_location = 11;
 
   // Hash of the variant.
   // hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items())))).
+  //
+  // Output only.
   string variant_hash = 12;
 
   // Information about the test at the time of its execution.
   TestMetadata test_metadata = 13;
+
+  // Information about the test failure. Only present if the test failed.
+  FailureReason failure_reason = 14;
 }
 
 // Machine-readable status of a test result.
